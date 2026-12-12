@@ -4,6 +4,8 @@
 
 기획안: https://claude.ai/artifact/3jeeywLeeqBzNZEmfywnTn
 
+Next.js로 다시 만든 웹앱은 [`web/`](web/README.md)에 있습니다. 아래는 저장소 루트의 정적 버전 설명입니다.
+
 ## 실행
 
 ```bash

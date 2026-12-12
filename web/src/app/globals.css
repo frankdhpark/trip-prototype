@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #14201f;
+  --color-muted: #5d6b69;
+  --color-line: #e3e8e7;
+  --color-bg: #f3f5f4;
+  --color-accent: #0f766e;
+  --color-accent-soft: #e3f2f0;
+  --color-wait: #a15c00;
+  --color-wait-soft: #fff1d6;
+  --color-chg: #b4232a;
+  --color-chg-soft: #fde8e8;
+  --color-pay: #2a45b8;
+  --color-pay-soft: #e6ecff;
+  --font-sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+body { @apply bg-bg text-ink antialiased; }
+
+@layer components {
+  .card { @apply flex flex-col gap-2.5 rounded-2xl border border-line bg-white p-4; }
+  .card-top { @apply border-t-4 border-t-accent; }
+  .card-top.pending, .card-top.pay, .card-top.draft { @apply border-t-wait; }
+  .card-top.changed { @apply border-t-chg; }
+  .btn { @apply block w-full cursor-pointer rounded-xl border border-transparent px-3.5 py-3 text-center font-semibold no-underline disabled:opacity-50; }
+  .btn-primary { @apply bg-accent text-white; }
+  .btn-ghost { @apply border-line bg-white text-accent; }
+  .btn-wa { @apply border-[#c9ecd4] bg-[#e7f8ec] text-[#11703a]; }
+  .chip { @apply inline-block flex-none rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap; }
+  .chip.confirmed { @apply bg-accent-soft text-accent; }
+  .chip.pending { @apply bg-wait-soft text-wait; }
+  .chip.changed { @apply bg-chg-soft text-chg; }
+  .chip.pay { @apply bg-pay-soft text-pay; }
+  .chip.done { @apply bg-[#eceff0] text-muted; }
+  .chip.draft { @apply border border-dashed border-[#9aa6a4] bg-[#eceff0] text-[#33403e]; }
+  .note { @apply rounded-[10px] bg-[#f5f7f6] px-3 py-2 text-sm; }
+  .note.pending { @apply bg-wait-soft text-[#6b3d00]; }
+  .note.changed { @apply bg-chg-soft text-[#7c171c]; }
+  .note.ok { @apply bg-accent-soft text-[#0a4f49]; }
+  .eyebrow { @apply text-xs font-bold tracking-wide text-muted uppercase; }
+  .dl { @apply my-1 grid grid-cols-[108px_1fr] gap-x-2.5 gap-y-2 text-[15px]; }
+  .dl dt { @apply text-muted; }
+  .field { @apply grid gap-1 text-sm font-semibold; }
+  .field input, .field textarea, .field select { @apply w-full rounded-[10px] border border-[#cdd5d3] bg-white px-3 py-2.5 font-normal; }
+  .radio { @apply flex items-center gap-2 rounded-[10px] border border-line px-3 py-2.5 text-sm font-medium; }
+  .banner { @apply block rounded-xl bg-pay-soft px-3.5 py-3 font-semibold text-pay no-underline; }
+  .ops-card { @apply grid gap-2 rounded-xl border border-line bg-white p-3.5 text-sm; }
+  .wa-prev { @apply rounded-lg bg-[#e7f8ec] p-2.5 text-[13.5px] whitespace-pre-wrap; }
+}
